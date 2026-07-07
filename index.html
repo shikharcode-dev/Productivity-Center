@@ -15,6 +15,7 @@
         <button class="menu-btn" data-tab="planner"><i class="fa-regular fa-calendar-days"></i></button>
         <button class="menu-btn" data-tab="timer"><i class="fa-solid fa-stopwatch"></i></button>
         <button class="menu-btn" data-tab="goals"><i class="fa-solid fa-bullseye"></i></button>
+        <button class="menu-btn" data-tab="quotes"><i class="fa-solid fa-quote-left"></i></button>
         <div class="spacer"></div>
         <button id="theme-btn" class="menu-btn"><i class="fa-solid fa-moon"></i></button>
     </nav>
@@ -28,6 +29,7 @@
                     <h1 id="clock">00:00</h1>
                     <p id="city">Varanasi, IN</p>
                 </div>
+
                 <div class="weather-box">
                     <h1 id="temp">--°</h1>
                     <p id="weather-desc">Loading...</p>
@@ -56,7 +58,7 @@
                 <div class="glass list-box">
                     <input type="text" id="search-task" placeholder="🔍 Search your tasks..." style="margin-bottom: 25px;">
                     <ul id="task-list">
-                        </ul>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -65,7 +67,7 @@
             <h2 class="title">Daily Flow</h2>
             <div class="glass">
                 <div id="time-grid" class="grid-box">
-                    </div>
+                </div>
             </div>
         </div>
 
@@ -79,6 +81,15 @@
                     <button id="pause" class="btn yellow-btn">Pause</button>
                     <button id="reset" class="btn red-btn">Reset</button>
                 </div>
+            </div>
+        </div>
+
+        <div id="quotes" class="page hidden">
+            <h2 class="title">Daily Inspiration</h2>
+            <div class="glass center-box clock-panel">
+                <h1 id="quote-text" style="font-style: italic; font-weight: 300; margin-bottom: 20px; font-size: 2.5rem;">"Loading wisdom..."</h1>
+                <p id="quote-author" style="color: var(--text-sub); font-size: 1.2rem; margin-bottom: 30px;">-</p>
+                <button id="new-quote-btn" class="btn yellow-btn">Get New Quote</button>
             </div>
         </div>
 
