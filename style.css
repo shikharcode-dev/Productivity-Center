@@ -1,0 +1,287 @@
+/* =========================================
+   1. CSS VARIABLES (THE BRAIN OF OUR THEME)
+   ========================================= */
+:root {
+    /* Dark Theme (Default) */
+    --glass-bg: rgba(15, 20, 30, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-glow: rgba(255, 255, 255, 0.15);
+    
+    --text-main: #ffffff;
+    --text-sub: #94a3b8;
+    
+    --input-bg: rgba(0, 0, 0, 0.4);
+    --input-focus: rgba(59, 130, 246, 0.4);
+    
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    
+    --shadow-soft: 0 15px 35px rgba(0, 0, 0, 0.3);
+    --shadow-strong: 0 25px 50px rgba(0, 0, 0, 0.5);
+    
+    /* Default Background (JS will overwrite this with time/weather) */
+    --app-bg: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+/* Light Theme Variables (For when we build the JS toggle) */
+.light-theme {
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-glow: rgba(0, 0, 0, 0.05);
+    
+    --text-main: #0f172a;
+    --text-sub: #475569;
+    
+    --input-bg: rgba(255, 255, 255, 0.8);
+    --input-focus: rgba(59, 130, 246, 0.2);
+    
+    --shadow-soft: 0 15px 35px rgba(0, 0, 0, 0.05);
+    --shadow-strong: 0 25px 50px rgba(0, 0, 0, 0.1);
+    
+    --app-bg: linear-gradient(135deg, #e0eafc, #cfdef3);
+}
+
+/* =========================================
+   2. RESET & BASE
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden; /* Keeps it a single-page app without scrollbars on the body */
+    background: var(--app-bg);
+    background-size: cover;
+    background-position: center;
+    color: var(--text-main);
+    display: flex;
+    transition: background 1s ease-in-out, color 0.4s ease;
+}
+
+.hidden { 
+    display: none !important; 
+}
+
+/* =========================================
+   3. ANIMATIONS
+   ========================================= */
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* =========================================
+   4. SIDE MENU
+   ========================================= */
+#menu {
+    width: 85px;
+    height: 90vh;
+    margin: auto 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    gap: 20px;
+    box-shadow: var(--shadow-strong);
+    z-index: 100;
+}
+
+.menu-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.menu-btn:hover, .menu-btn.active {
+    background: var(--glass-glow);
+    color: var(--text-main);
+    transform: scale(1.15);
+    box-shadow: 0 0 20px var(--glass-glow);
+}
+
+.spacer { flex: 1; } 
+
+/* =========================================
+   5. MAIN APP AREA
+   ========================================= */
+#app {
+    flex: 1;
+    padding: 40px 60px 40px 20px;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Scrollbar styling for the app area */
+#app::-webkit-scrollbar { width: 8px; }
+#app::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+
+.page {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.title {
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* =========================================
+   6. GLASS COMPONENTS & CARDS
+   ========================================= */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass:hover {
+    box-shadow: var(--shadow-strong);
+}
+
+/* =========================================
+   7. DASHBOARD WIDGET
+   ========================================= */
+.big-widget {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 80px;
+    margin-top: 12vh;
+    animation: float 6s ease-in-out infinite; /* Cool floating effect */
+}
+
+#clock { 
+    font-size: 7rem; 
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin: 10px 0; 
+}
+
+#date, #city { 
+    font-size: 1.4rem; 
+    color: var(--text-sub); 
+    font-weight: 500;
+}
+
+#temp { font-size: 6rem; font-weight: 700; }
+#weather-desc { font-size: 2rem; margin-bottom: 10px; text-transform: capitalize; }
+.small-details span { display: block; color: var(--text-sub); font-size: 1.1rem; }
+
+/* =========================================
+   8. TODO SECTION (Split Layout)
+   ========================================= */
+.split { display: flex; gap: 30px; align-items: flex-start; }
+.form-box { flex: 1; padding: 40px; max-width: 450px; }
+.list-box { flex: 2; padding: 40px; min-height: 500px; }
+
+form { display: flex; flex-direction: column; gap: 20px; }
+
+input[type="text"], textarea {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    padding: 18px 20px;
+    border-radius: 16px;
+    font-size: 1.05rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, textarea:focus {
+    border-color: var(--primary-color);
+    background: var(--input-focus);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+    transform: translateY(-2px);
+}
+
+textarea { height: 120px; resize: none; }
+
+.check-box { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    cursor: pointer; 
+    font-size: 1rem;
+    color: var(--text-sub);
+}
+
+/* =========================================
+   9. BUTTONS
+   ========================================= */
+.btn {
+    padding: 18px 24px;
+    border-radius: 16px;
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3); 
+    filter: brightness(1.1);
+}
+
+.btn:active { transform: translateY(0); } /* Click effect */
+
+.primary-btn { background: var(--primary-color); }
+.green-btn { background: linear-gradient(135deg, #10b981, #059669); }
+.yellow-btn { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.red-btn { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+/* =========================================
+   10. TIMER SECTION
+   ========================================= */
+.clock-panel {
+    max-width: 650px;
+    margin: 8vh auto;
+    padding: 70px;
+}
+
+.center-box { text-align: center; }
+#mode-text { font-size: 2rem; color: var(--text-sub); margin-bottom: 20px;}
+#countdown { 
+    font-size: 8.5rem; 
+    font-weight: 800; 
+    margin: 20px 0 40px 0; 
+    letter-spacing: 2px; 
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.buttons { display: flex; justify-content: center; gap: 20px; } 

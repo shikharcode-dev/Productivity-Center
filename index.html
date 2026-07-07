@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="body" class="dark-theme">
+
+    <nav id="menu">
+        <button class="menu-btn active" data-tab="home"><i class="fa-solid fa-house"></i></button>
+        <button class="menu-btn" data-tab="todo"><i class="fa-solid fa-list-check"></i></button>
+        <button class="menu-btn" data-tab="planner"><i class="fa-regular fa-calendar-days"></i></button>
+        <button class="menu-btn" data-tab="timer"><i class="fa-solid fa-stopwatch"></i></button>
+        <button class="menu-btn" data-tab="goals"><i class="fa-solid fa-bullseye"></i></button>
+        <div class="spacer"></div>
+        <button id="theme-btn" class="menu-btn"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+
+    <main id="app">
+        
+        <div id="home" class="page active">
+            <div class="big-widget glass">
+                <div class="time-box">
+                    <p id="date">Loading date...</p>
+                    <h1 id="clock">00:00</h1>
+                    <p id="city">Varanasi, IN</p>
+                </div>
+                <div class="weather-box">
+                    <h1 id="temp">--°</h1>
+                    <p id="weather-desc">Loading...</p>
+                    <div class="small-details">
+                        <span id="humidity">Drop: --%</span>
+                        <span id="wind">Wind: -- km/h</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="todo" class="page hidden">
+            <h2 class="title">Tasks</h2>
+            <div class="split">
+                <div class="glass form-box">
+                    <form id="add-form">
+                        <input type="text" id="task-name" placeholder="What to do?" required>
+                        <textarea id="task-info" placeholder="Extra details..."></textarea>
+                        <label class="check-box">
+                            <input type="checkbox" id="is-important">
+                            <span>Make it Important</span>
+                        </label>
+                        <button type="submit" class="btn primary-btn">Add Task</button>
+                    </form>
+                </div>
+                <div class="glass list-box">
+                    <ul id="task-list">
+                        </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="planner" class="page hidden">
+            <h2 class="title">Daily Flow</h2>
+            <div class="glass">
+                <div id="time-grid" class="grid-box">
+                    </div>
+            </div>
+        </div>
+
+        <div id="timer" class="page hidden">
+            <h2 class="title">Focus Mode</h2>
+            <div class="glass center-box clock-panel">
+                <h3 id="mode-text">Work Time</h3>
+                <h1 id="countdown">25:00</h1>
+                <div class="buttons">
+                    <button id="start" class="btn green-btn">Play</button>
+                    <button id="pause" class="btn yellow-btn">Pause</button>
+                    <button id="reset" class="btn red-btn">Reset</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
