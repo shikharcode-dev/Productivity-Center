@@ -329,7 +329,73 @@ textarea { height: 120px; resize: none; }
     transform: none !important;
 }
 
-/* Make it a single column on smaller screens */
-@media (max-width: 900px) {
-    .grid-box { grid-template-columns: 1fr; }
+/* responsive */
+
+@media (min-width: 1440px) {
+    .page { max-width: 1600px; }
+    #clock { font-size: 9rem; }
+    #temp { font-size: 8rem; }
+    .title { font-size: 3.5rem; }
+    #countdown { font-size: 11rem; }
+}
+
+@media (max-width: 1024px) {
+    body { display: block; }
+
+    #menu {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 92%;
+        height: 75px;
+        flex-direction: row; 
+        justify-content: space-between;
+        padding: 0 30px;
+        margin: 0;
+        z-index: 1000;
+        box-shadow: var(--shadow-strong);
+    }
+    
+    .spacer { display: none; } 
+    
+    .menu-btn { width: 45px; height: 45px; font-size: 1.2rem; }
+
+    #app {
+        width: 100%;
+        height: 100vh;
+        padding: 30px 25px 120px 25px; 
+        overflow-y: auto;
+    }
+
+    .split { flex-direction: column; }
+    .form-box, .list-box { max-width: 100%; width: 100%; }
+    
+    .big-widget { padding: 40px; }
+    #clock { font-size: 6rem; }
+    #temp { font-size: 5rem; }
+}
+
+@media (max-width: 600px) {
+    #menu { height: 65px; bottom: 15px; width: 95%; padding: 0 15px; border-radius: 25px;}
+    .menu-btn { width: 40px; height: 40px; font-size: 1rem; }
+
+    .title { font-size: 2.2rem; margin-bottom: 20px; }
+
+    .big-widget { 
+        flex-direction: column; 
+        text-align: center; 
+        gap: 40px; 
+        padding: 30px 20px; 
+    }
+
+    #clock { font-size: 4.5rem; }
+    #temp { font-size: 4rem; }
+
+    .clock-panel { padding: 40px 20px; margin: 4vh auto; }
+    #countdown { font-size: 5.5rem; margin: 10px 0 30px 0; }
+    #quote-text { font-size: 1.8rem !important; }
+
+    .buttons { flex-direction: column; gap: 15px; width: 100%; }
+    .buttons .btn { width: 100%; }
 }
