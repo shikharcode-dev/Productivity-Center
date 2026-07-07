@@ -3,7 +3,8 @@ import { initTodo } from './todo.js';
 import { initPlanner } from './planner.js';
 import { initPomodoro } from './pomodoro.js';
 import { initQuotes } from './quotes.js'; 
-import { initDashboard } from './dashboard.js'; // 1. Import it
+import { initDashboard } from './dashboard.js';
+import { initGoals } from './goals.js'; // 1. Import it
 
 document.addEventListener('DOMContentLoaded', () => {
     console.log("Main app is booting up...");
@@ -13,5 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initPlanner(); 
     initPomodoro(); 
     initQuotes(); 
-    initDashboard(); // 2. Boot it up!
+    initDashboard(); 
+    initGoals(); // 2. Boot it up!
 });

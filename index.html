@@ -93,6 +93,23 @@
             </div>
         </div>
 
+        <div id="goals" class="page hidden">
+            <h2 class="title">Daily Targets</h2>
+            <div class="split">
+                <div class="glass form-box">
+                    <form id="goal-form">
+                        <input type="text" id="goal-name" placeholder="E.g., Drink Water" required>
+                        <input type="number" id="goal-target" placeholder="Target amount (E.g., 8)" required min="1">
+                        <button type="submit" class="btn primary-btn">Add Goal</button>
+                    </form>
+                </div>
+                <div class="glass list-box">
+                    <ul id="goal-list" style="list-style: none; padding: 0;">
+                        </ul>
+                </div>
+            </div>
+        </div>
+
     </main>
 
     <script type="module" src="js/main.js"></script>
